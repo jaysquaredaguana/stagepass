@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StagePass — Concert & Booking Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div>
+            <h1>StagePass</h1>
+            <p class="subtitle">Concerts, Artists, Venues & Ticket Bookings</p>
+        </div>
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="concerts">Concerts</button>
+            <button class="tab-btn" data-tab="bookings">Bookings</button>
+            <button class="tab-btn" data-tab="artists-venues">Artists & Venues</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- CONCERTS TAB -->
+    <section id="tab-concerts" class="tab-content active">
+        <div class="toolbar">
+            <div class="filters">
+                <button id="btn-all-concerts" class="btn btn-secondary active-filter">All Concerts</button>
+                <button id="btn-upcoming-concerts" class="btn btn-secondary">Upcoming Only</button>
+                <select id="filter-artist">
+                    <option value="">Filter by Artist...</option>
+                </select>
+            </div>
+            <button id="btn-toggle-concert-form" class="btn btn-primary">+ New Concert</button>
+        </div>
+
+        <form id="concert-form" class="card form-card hidden">
+            <h3>Create Concert</h3>
+            <div class="form-grid">
+                <label>
+                    Title
+                    <input type="text" id="concert-title" required />
+                </label>
+                <label>
+                    Date
+                    <input type="date" id="concert-date" required />
+                </label>
+                <label>
+                    Artist
+                    <select id="concert-artist" required></select>
+                </label>
+                <label>
+                    Venue
+                    <select id="concert-venue" required></select>
+                </label>
+                <label>
+                    Total Seats
+                    <input type="number" id="concert-seats" min="1" required />
+                </label>
+                <label>
+                    Ticket Price (€)
+                    <input type="number" id="concert-price" step="0.01" min="0.01" required />
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Concert</button>
+                <button type="button" id="btn-cancel-concert" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+
+        <div id="concerts-list" class="card-grid"></div>
+    </section>
+
+    <!-- BOOKINGS TAB -->
+    <section id="tab-bookings" class="tab-content">
+        <div class="toolbar">
+            <div class="filters">
+                <select id="filter-booking-concert">
+                    <option value="">All Concerts</option>
+                </select>
+            </div>
+            <button id="btn-toggle-booking-form" class="btn btn-primary">+ Book Tickets</button>
+        </div>
+
+        <form id="booking-form" class="card form-card hidden">
+            <h3>Book Tickets</h3>
+            <div class="form-grid">
+                <label>
+                    Customer Name
+                    <input type="text" id="booking-name" required />
+                </label>
+                <label>
+                    Customer Email
+                    <input type="email" id="booking-email" required />
+                </label>
+                <label>
+                    Concert
+                    <select id="booking-concert" required></select>
+                </label>
+                <label>
+                    Number of Tickets (1–10)
+                    <input type="number" id="booking-tickets" min="1" max="10" value="1" required />
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                <button type="button" id="btn-cancel-booking" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Concert</th>
+                    <th>Tickets</th>
+                    <th>Total Price</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="bookings-table-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ARTISTS & VENUES TAB -->
+    <section id="tab-artists-venues" class="tab-content">
+        <div class="split-grid">
+            <div>
+                <div class="toolbar">
+                    <h2>Artists</h2>
+                </div>
+                <form id="artist-form" class="card form-card">
+                    <h3>Add Artist</h3>
+                    <div class="form-grid">
+                        <label>Name <input type="text" id="artist-name" required /></label>
+                        <label>Genre <input type="text" id="artist-genre" required /></label>
+                        <label class="full-width">Bio <input type="text" id="artist-bio" /></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Artist</button>
+                </form>
+                <div id="artists-list" class="stack"></div>
+            </div>
+
+            <div>
+                <div class="toolbar">
+                    <h2>Venues</h2>
+                </div>
+                <form id="venue-form" class="card form-card">
+                    <h3>Add Venue</h3>
+                    <div class="form-grid">
+                        <label>Name <input type="text" id="venue-name" required /></label>
+                        <label>City <input type="text" id="venue-city" required /></label>
+                        <label>Capacity <input type="number" id="venue-capacity" min="1" required /></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Venue</button>
+                </form>
+                <div id="venues-list" class="stack"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- SUMMARY MODAL -->
+<div id="summary-modal" class="modal hidden">
+    <div class="modal-content card">
+        <div class="modal-header">
+            <h3 id="summary-title">Concert Summary</h3>
+            <button id="btn-close-modal" class="btn btn-secondary">✕</button>
+        </div>
+        <div id="summary-body" class="summary-stats"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
